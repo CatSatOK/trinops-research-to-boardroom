@@ -1,0 +1,14 @@
+# Domains a public Office file, PDF or SVG may link to, one a line. A link must use
+# https:// and go to one of these domains or a subdomain of one.
+trinops.io
+github.com
+www.gov.uk
+www.ons.gov.uk
+www.nationalarchives.gov.uk
+# The public sources of the story in examples/story (see its sources.md)
+assets.publishing.service.gov.uk
+ofgem.gov.uk
+neso.energy
+legislation.gov.uk
+bankofengland.co.uk
+planninginspectorate.gov.uk

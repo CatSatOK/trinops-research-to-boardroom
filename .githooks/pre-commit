@@ -1,0 +1,30 @@
+#!/bin/sh
+# Runs the sanitising scan on what is about to be committed: the staged files, and the
+# author and committer of the commit. Blocks the commit on any hit.
+# See tools/sanitise/README.md. Turn the hooks on in a fresh clone with:
+#   git config core.hooksPath .githooks
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+python=""
+for candidate in python3 python; do
+    if "$candidate" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' >/dev/null 2>&1; then
+        python=$candidate
+        break
+    fi
+done
+if [ -z "$python" ]; then
+    echo "pre-commit: blocked: the sanitising scan needs Python 3.9 or later, as python3 or python." >&2
+    exit 1
+fi
+
+"$python" tools/sanitise/scan.py --staged
+status=$?
+if [ "$status" -eq 1 ]; then
+    echo "pre-commit: blocked: the sanitising scan found something to take out (above; tools/sanitise/README.md explains each line)." >&2
+    exit 1
+elif [ "$status" -ne 0 ]; then
+    echo "pre-commit: blocked: the sanitising scan could not run (see the error above)." >&2
+    exit 1
+fi
+exit 0

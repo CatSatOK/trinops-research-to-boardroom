@@ -1,0 +1,15 @@
+memo.md, before the review: about 2,600 words, roughly 3,500 tokens; 26 table rows; no pictures.
+Reviewers from plugins/red-team/reviewers (the plugin's own).
+
+Each reviewer works alone, with nothing but the document and its own brief:
+- Claims and sources: the whole document
+- Consistency and finish: the whole document
+- Intended reader: the whole document
+- Numbers: the whole document
+- Ten minutes: the skim version (about 1,000 words)
+
+Not run:
+- Specialist: its brief is not filled in (Expertise, Check and Warning signs are empty in specialist.md): fill them in to use it
+
+Rough cost as separate agents: about 230,000 to 380,000 tokens for 5 reviewers and the check (setting up each agent takes roughly 40,000 to 70,000 tokens, before the document is read).
+The cheaper route, one after another in one conversation, reads the document once, but each reviewer then has the earlier reviewers' points in view.

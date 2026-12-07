@@ -1,0 +1,3 @@
+# Author and committer emails this repository accepts, one a line.
+# The public check: every commit's author, committer and tagger email must be here.
+CatSatOK@users.noreply.github.com

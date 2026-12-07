@@ -1,0 +1,50 @@
+#!/bin/sh
+# Runs the sanitising scan before a push: the working tree, every ref and tag, and the
+# history of each pushed branch from where the remote has it (all of it for a new
+# branch). Blocks the push on any hit. See tools/sanitise/README.md.
+# git passes the remote's name and address as $1 and $2, and one line per pushed ref
+# on standard input: <local ref> <local id> <remote ref> <remote id>
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+python=""
+for candidate in python3 python; do
+    if "$candidate" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' >/dev/null 2>&1; then
+        python=$candidate
+        break
+    fi
+done
+if [ -z "$python" ]; then
+    echo "pre-push: blocked: the sanitising scan needs Python 3.9 or later, as python3 or python." >&2
+    exit 1
+fi
+
+# An id of all zeros means "no such ref": a new branch on the remote, or a deletion.
+zero=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+
+set --
+while read -r local_ref local_id remote_ref remote_id; do
+    if [ -z "$local_id" ] || [ "$local_id" = "$zero" ]; then
+        continue  # deleting a remote branch sends nothing new
+    fi
+    if [ "$remote_id" = "$zero" ] || ! git cat-file -e "$remote_id^{commit}" 2>/dev/null; then
+        set -- "$@" --history "$local_id"
+    else
+        set -- "$@" --history "$remote_id..$local_id"
+    fi
+done
+
+if [ "$#" -eq 0 ]; then
+    exit 0
+fi
+
+"$python" tools/sanitise/scan.py --all "$@"
+status=$?
+if [ "$status" -eq 1 ]; then
+    echo "pre-push: blocked: the sanitising scan found something to take out (above; tools/sanitise/README.md explains each line)." >&2
+    exit 1
+elif [ "$status" -ne 0 ]; then
+    echo "pre-push: blocked: the sanitising scan could not run (see the error above)." >&2
+    exit 1
+fi
+exit 0

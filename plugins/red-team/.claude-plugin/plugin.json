@@ -1,0 +1,12 @@
+{
+  "name": "red-team",
+  "description": "A review team for near-final documents: each reviewer reads it cold, every point is checked against the text, and one list comes back. Never edits your document.",
+  "version": "0.1.1",
+  "author": {
+    "name": "Trinops",
+    "url": "https://trinops.io"
+  },
+  "homepage": "https://github.com/CatSatOK/trinops-research-to-boardroom",
+  "repository": "https://github.com/CatSatOK/trinops-research-to-boardroom",
+  "license": "MIT"
+}

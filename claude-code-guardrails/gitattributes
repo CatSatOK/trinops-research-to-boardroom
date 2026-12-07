@@ -1,0 +1,6 @@
+# Line endings kept right on Windows. Copy this file into your project as .gitattributes
+# (or add its lines to the one you have). Hooks run under sh, which fails on Windows line
+# endings (a stray carriage return at the end of every line).
+*.sh text eol=lf
+.claude/hooks/* text eol=lf
+.claude/settings.json text eol=lf

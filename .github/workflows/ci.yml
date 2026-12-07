@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux stays on 24.04: GitHub's newer Ubuntu has no Python 3.9 build.
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the development tools, each checked against its hash
+        run: |
+          python -m pip install --upgrade pip
+          pip install --require-hashes -r requirements-dev.txt
+      - name: Run every test in the repository
+        run: python -m pytest -q
+
+  scan:
+    name: Sanitising scan, public checks
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, so every commit's author and every past file is checked. A pull request is
+      # checked as its author made it, not on the merge commit GitHub makes to test it.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Scan the files and the whole history
+        run: python tools/sanitise/scan.py --all --public
+
+  audit:
+    name: Known vulnerabilities in the pinned tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      # A current Python, so the audit checks the tools such a Python installs. Python 3.9 and 3.10, past their end
+      # of life, get older versions that still install there, used only to run the tests (see SECURITY.md).
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Audit the pinned development tools
+        run: |
+          python -m pip install --upgrade pip pip-audit
+          pip-audit -r requirements-dev.txt

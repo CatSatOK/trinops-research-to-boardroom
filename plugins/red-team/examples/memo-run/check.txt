@@ -1,0 +1,5 @@
+58 quotes: every one is in the reading, at or near the line it gives
+10 sums: every one, recomputed from the document's figures, comes to what its point claims
+memo-review.md: shows no line numbers, holds all 17 points still standing and names the 9 merged or set aside
+memo.md: the same as when it was read (sha256 c399264b1ad3...)
+OK

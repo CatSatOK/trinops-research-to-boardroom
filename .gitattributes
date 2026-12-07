@@ -1,0 +1,14 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+.githooks/* text eol=lf
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.potx binary
+*.dotx binary
+*.png binary
+*.jpg binary
+*.jpeg binary

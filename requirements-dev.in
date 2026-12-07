@@ -1,0 +1,13 @@
+# Development tools only: the tools themselves need nothing beyond Python 3.9 or later.
+# requirements-dev.txt is made from this file, every package pinned with its hashes:
+#   uv pip compile requirements-dev.in --generate-hashes --universal --python-version 3.9 -o requirements-dev.txt
+# A current Python gets the newest versions, with their known flaws fixed. Python 3.9 and 3.10 are past their end of
+# life, and those versions no longer install there, so they get the last ones that do (see SECURITY.md).
+pytest==8.4.2; python_version < "3.10"
+pytest==9.2.0; python_version >= "3.10"
+# Pillow lets the sanitising scan compare pictures by how they look, not only byte for byte.
+pillow==11.3.0; python_version < "3.10"
+pillow==12.3.0; python_version == "3.10"
+pillow==13.0.0; python_version >= "3.11"
+# Windows has no time zone database of its own: without this, the daily digest's time zone tests skip there.
+tzdata; sys_platform == "win32"

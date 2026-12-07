@@ -1,0 +1,8 @@
+# Values allowed in the fields of a public file that name a person or firm, one a line,
+# matched exactly: Office document properties (creator, last modified by, company,
+# manager, title, subject, keywords, description), PDF properties (author, title,
+# subject, keywords) and the people named in Office comments and tracked changes.
+# An empty field always passes. Add the made-up names of the story's firms here.
+Trinops
+Stanwold Advisory
+Harnmoor Energy
